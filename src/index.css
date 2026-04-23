@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Space+Mono:wght@400;700&display=swap');
+
+:root {
+  --bg:        #f0ece3;
+  --bg2:       #e8e2d6;
+  --surface:   #faf8f4;
+  --surface2:  #ede9e0;
+  --border:    rgba(45,90,61,0.14);
+  --border2:   #ddd8ce;
+
+  --green-d:   #2d5a3d;
+  --green-m:   #3d7a52;
+  --green-l:   #5a9e6f;
+  --green-xl:  #a8c9b0;
+  --green-bg:  #eaf3ec;
+
+  --black:     #1a1a1a;
+  --text:      #2c2c2c;
+  --muted:     #7a7a72;
+
+  --red:       #c0392b;
+  --red-bg:    #fdf0ee;
+  --amber:     #c87f0a;
+  --amber-bg:  #fdf5e6;
+  --clear:     #2d6a4f;
+  --clear-bg:  #eaf3ec;
+
+  --radius:    16px;
+  --radius-sm: 10px;
+  --shadow:    0 2px 16px rgba(45,90,61,0.10);
+  --shadow-lg: 0 8px 40px rgba(45,90,61,0.15);
+
+  --nav-h: 58px;
+  --ticker-h: 32px;
+  --left-w: 268px;
+  --right-w: 292px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pdot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.35; transform: scale(0.7); }
+}
+@keyframes drawPath {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes tickerScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Common button reset */
+button { font-family: 'Tajawal', sans-serif; cursor: pointer; border: none; background: none; }
+select { font-family: 'Tajawal', sans-serif; }
+input  { font-family: 'Tajawal', sans-serif; }
+
+/* Utility classes */
+.fade-up { animation: fadeUp 0.25s ease; }
+.slide-in { animation: slideIn 0.25s ease; }
+
+/* Scrollable sidebars */
+.sb-scroll {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border2) transparent;
+}
